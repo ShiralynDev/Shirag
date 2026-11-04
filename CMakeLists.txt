@@ -12,7 +12,9 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/extern/raylib)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/extern/raylib/) 
 
 file(GLOB_RECURSE SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
-list(REMOVE_ITEM SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/discord/discord.cpp")
+if(!COMPILE_WITH_DISCORD_SDK)
+  list(REMOVE_ITEM SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/discord/discord.cpp")
+endif()
 
 file(GLOB_RECURSE HEADER_FILES "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp")
 
@@ -27,6 +29,7 @@ target_include_directories(${PROJECT_NAME}
 )
 
 if(COMPILE_WITH_DISCORD_SDK)
+  add_compile_definitions(COMPILE_WITH_DISCORD)
   set(DISCORD_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/extern/discord_social_sdk")
   set(DISCORD_SDK_LIB_DIR "${DISCORD_SDK_ROOT}/lib/release")
   set(DISCORD_SDK_BIN_DIR "${DISCORD_SDK_ROOT}/bin/release")
