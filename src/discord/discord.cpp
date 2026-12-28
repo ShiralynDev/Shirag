@@ -25,17 +25,16 @@ void Shirag::Discord::init(uint64_t AppID) {
 
     activity.SetType(discordpp::ActivityTypes::Playing);
 
-    client->UpdateRichPresence(activity, [](discordpp::ClientResult result) {
-        if (result.Successful()) {
-            std::cout << "Rich Presence updated successfully!\n";
-        } else {
-            std::cerr << "Rich Presence update failed";
-        }
-    });
+    isInit = true;
 }
 
 void Shirag::Discord::runCallbacks() {
-    discordpp::RunCallbacks();
+    if (active)
+        discordpp::RunCallbacks();
+}
+
+void Shirag::Discord::setActivityName(std::string nameText) {
+    activity.SetName(nameText);
 }
 
 void Shirag::Discord::setActivityState(std::string stateText) {
@@ -47,5 +46,6 @@ void Shirag::Discord::setActivityDetails(std::string detailsText) {
 }
 
 void Shirag::Discord::updateActivity() {
-    client->UpdateRichPresence(activity, [](discordpp::ClientResult result) {});
+    if (active)
+        client->UpdateRichPresence(activity, [](discordpp::ClientResult result) {});
 }

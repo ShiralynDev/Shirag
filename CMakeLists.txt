@@ -4,7 +4,7 @@ project(Shirag)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_FLAGS_DEBUG "-g -O0")
 set(CMAKE_BUILD_TYPE Debug)
-set(COMPILE_WITH_DISCORD_SDK false)
+option(COMPILE_WITH_DISCORD_SDK "Compile with Discord SDK" OFF)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS on)
 
@@ -29,7 +29,7 @@ target_include_directories(${PROJECT_NAME}
 )
 
 if(COMPILE_WITH_DISCORD_SDK)
-  add_compile_definitions(COMPILE_WITH_DISCORD)
+  target_compile_definitions(${PROJECT_NAME} PUBLIC COMPILE_WITH_DISCORD)
   set(DISCORD_SDK_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/extern/discord_social_sdk")
   set(DISCORD_SDK_LIB_DIR "${DISCORD_SDK_ROOT}/lib/release")
   set(DISCORD_SDK_BIN_DIR "${DISCORD_SDK_ROOT}/bin/release")
