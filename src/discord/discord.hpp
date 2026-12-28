@@ -18,6 +18,7 @@ namespace Shirag {
         void updateActivity();
         bool isRunning() { return isInit; };
 
-        bool active = true; // set to false to not send callbacks, activity still updates so enabling RPC again is seemless
+        /// Set to false to not send callbacks, activity still updates so enabling RPC again is seemless
+        bool active = true;
     };
 }
